@@ -6,6 +6,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v3
+    - name: Pin mcp to the code's date
+      run: |
+        # camel requires mcp>=1.3.0 with no upper bound, so uv now installs mcp 2.x, whose API changed;
+        # constrain it to the release that was current at the code's date (2025-05-06 14:27 UTC)
+        echo 'mcp==1.7.1' > "$RUNNER_TEMP/constraints.txt"
+        echo "UV_CONSTRAINT=$RUNNER_TEMP/constraints.txt" >> "$GITHUB_ENV"
     - name: Set up Python environment and install dependencies
       uses: ./.github/actions/camel_install
       with:
